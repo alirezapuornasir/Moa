@@ -1,0 +1,12 @@
+{
+  "name": "هم‌درس | مطالعات اجتماعی هشتم",
+  "short_name": "هم‌درس هشتم",
+  "description": "یادگیری، آزمون و کارنامه مطالعات اجتماعی پایه هشتم",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#101522",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "hamdars-social8",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "سامانه آموزشی نقش‌محور مطالعات اجتماعی پایه هشتم؛ PWA آماده انتشار در GitHub Pages",
+  "scripts": {
+    "test": "node tests/validate-data.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
