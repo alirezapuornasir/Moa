@@ -1,0 +1,67 @@
+name: Extract Hamdars ZIP to repository root
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'hamdars-social8.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        id: extract
+        shell: bash
+        run: |
+          set -e
+
+          if [ ! -f "hamdars-social8.zip" ]; then
+            echo "ZIP file not found. Skipping extraction."
+            echo "extracted=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          rm -rf extracted
+          mkdir extracted
+
+          unzip -q hamdars-social8.zip -d extracted
+
+          if [ ! -d "extracted/hamdars-social8" ]; then
+            echo "Expected folder hamdars-social8 not found in ZIP."
+            exit 1
+          fi
+
+          cp -a extracted/hamdars-social8/. .
+
+          rm -rf extracted
+          rm -f hamdars-social8.zip
+
+          echo "extracted=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit extracted files
+        if: steps.extract.outputs.extracted == 'true'
+        shell: bash
+        run: |
+          set -e
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          git reset -- .github/workflows/
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Extract Hamdars project from ZIP"
+            git push
+          fi
